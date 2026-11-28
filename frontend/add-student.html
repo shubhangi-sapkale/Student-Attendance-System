@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Add Student</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="/css/style.css"></head>
+<body><div class="container-fluid"><div class="row"><aside id="appNav" class="col-md-3 col-lg-2 sidebar p-0"></aside><main class="col-md-9 col-lg-10 p-3 p-md-4">
+<div class="d-flex justify-content-between align-items-center mb-4"><h2>Add Student</h2><button class="btn btn-outline-secondary btn-sm" onclick="logout()">Logout</button></div>
+<form id="form" class="row g-3">
+<div class="col-md-4"><label>Student ID</label><input name="studentId" class="form-control" required></div>
+<div class="col-md-8"><label>Full Name</label><input name="fullName" class="form-control" required></div>
+<div class="col-md-4"><label>Gender</label><select name="gender" class="form-select"><option>Male</option><option>Female</option><option>Other</option></select></div>
+<div class="col-md-4"><label>Date of Birth</label><input name="dateOfBirth" type="date" class="form-control"></div>
+<div class="col-md-2"><label>Class</label><input name="class" class="form-control" required></div><div class="col-md-2"><label>Division</label><input name="division" class="form-control" required></div>
+<div class="col-md-2"><label>Roll Number</label><input name="rollNumber" type="number" class="form-control" required></div>
+<div class="col-md-4"><label>Student Phone</label><input name="phone" class="form-control" placeholder="10 digit phone" required></div><div class="col-md-5"><label>Parent Name</label><input name="parentName" class="form-control" required></div><div class="col-md-5"><label>Parent Phone</label><input name="parentPhone" class="form-control" required></div>
+<div class="col-md-6"><label>Parent Email</label><input name="parentEmail" type="email" class="form-control"></div><div class="col-md-6"><label>Student Login Email</label><input name="studentEmail" type="email" class="form-control" placeholder="student@college.edu" required></div><div class="col-md-6"><label>Student Login Password</label><input name="password" type="password" minlength="6" class="form-control" placeholder="Minimum 6 characters" required></div><div class="col-md-6"><label>Status</label><select name="status" class="form-select"><option>Active</option><option>Inactive</option></select></div>
+<div class="col-12"><label>Address</label><textarea name="address" class="form-control"></textarea></div><div class="col-12"><button class="btn btn-primary">Save</button></div>
+</form>
+
+</main></div></div>
+<script src="/js/api.js"></script><script src="/js/auth.js"></script><script>requireRole("Admin");document.querySelector("#form").onsubmit=async e=>{e.preventDefault();const data=Object.fromEntries(new FormData(e.target));try{await api("/students",{method:"POST",body:JSON.stringify(data)});showToast("Student added.");setTimeout(()=>location.href="/students.html",500)}catch(x){showToast(x.message,"danger")}}</script></body></html>

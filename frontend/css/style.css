@@ -1,0 +1,253 @@
+:root { --sidebar: #172033; --primary: #0d6efd; }
+body { background: #f5f7fb; color: #1f2937; }
+.sidebar { min-height: 100vh; background: var(--sidebar); }
+.sidebar a { color: #cbd5e1; text-decoration: none; display: block; padding: .65rem .9rem; border-radius: .5rem; margin: .15rem 0; }
+.sidebar a:hover, .sidebar a.active { background: rgba(255,255,255,.1); color: #fff; }
+.stat-card { border: 0; box-shadow: 0 4px 18px rgba(15,23,42,.06); }
+.present { color: #198754; }
+.absent { color: #dc3545; }
+.table td, .table th { vertical-align: middle; }
+.login-page { min-height: 100vh; display: grid; place-items: center; }
+.login-card { width: min(430px, 94vw); }
+.loading { opacity: .6; pointer-events: none; }
+@media (max-width: 767px) { .sidebar { min-height: auto; } .table { font-size: .86rem; } }
+*{scroll-behavior:smooth}.landing-page,.auth-page{margin:0;min-height:100vh;background:#07152f;color:#fff;overflow-x:hidden}.live-bg{position:fixed;inset:0;overflow:hidden;z-index:0;background:linear-gradient(120deg,#07152f,#102b5c,#1b1650,#07152f);background-size:400% 400%;animation:bgMove 16s ease infinite}.live-bg:before{content:"";position:absolute;inset:-30%;background:radial-gradient(circle at 20% 30%,rgba(67,168,255,.28),transparent 25%),radial-gradient(circle at 80% 70%,rgba(190,80,255,.25),transparent 25%);animation:glowMove 12s ease-in-out infinite alternate}.live-bg span{position:absolute;display:block;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.08);filter:blur(1px);animation:float 18s linear infinite}.live-bg span:nth-child(1){left:8%;top:20%;animation-duration:16s}.live-bg span:nth-child(2){left:70%;top:12%;width:70px;height:70px;animation-duration:20s}.live-bg span:nth-child(3){left:50%;top:70%;width:150px;height:150px;animation-duration:22s}.live-bg span:nth-child(4){left:85%;top:65%;width:90px;height:90px;animation-duration:14s}.live-bg span:nth-child(5){left:25%;top:78%;width:60px;height:60px;animation-duration:19s}.landing-page>*,.auth-page>*:not(.live-bg){position:relative;z-index:1}.landing-nav{background:rgba(4,12,30,.35);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.08)}.hero-section{min-height:78vh;display:flex;align-items:center;justify-content:center;padding:80px 0}.hero-section h1{font-size:clamp(2.7rem,7vw,5.7rem);font-weight:800;line-height:1.05;letter-spacing:-2px}.hero-section h1 span{background:linear-gradient(90deg,#fff,#9ed7ff,#d4a6ff);-webkit-background-clip:text;color:transparent}.hero-section p{max-width:700px;margin:24px auto 34px;color:#cbd8ee;font-size:1.1rem}.hero-badge{display:inline-block;padding:8px 16px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:rgba(255,255,255,.07);font-size:.78rem;letter-spacing:2px;margin-bottom:22px}.get-started{transition:.3s;box-shadow:0 12px 40px rgba(0,0,0,.22)}.get-started:hover{transform:translateY(-4px) scale(1.03)}.landing-info{padding:60px 0}.glass-panel{padding:40px;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.08);backdrop-filter:blur(18px);border-radius:28px;box-shadow:0 20px 60px rgba(0,0,0,.18)}.feature-card{padding:22px;border-radius:18px;background:rgba(255,255,255,.07);height:100%}.feature-card b,.feature-card small{display:block}.feature-card small{color:#c6d2e7;margin-top:8px}.auth-page{display:grid;place-items:center}.auth-card-wrap{width:min(470px,92vw)}.auth-card{border-radius:28px;background:rgba(255,255,255,.95);backdrop-filter:blur(20px);box-shadow:0 30px 80px rgba(0,0,0,.35)}.logo-orb{width:64px;height:64px;margin:0 auto 16px;border-radius:20px;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(135deg,#0d6efd,#7b3ff2);box-shadow:0 12px 30px rgba(13,110,253,.3)}.back-home{position:absolute;left:25px;top:22px;color:#fff;text-decoration:none;z-index:3}.forgot-link{text-decoration:none}.sidebar{background:linear-gradient(180deg,#101a31,#172b4d)}.sidebar a{transition:.2s}.sidebar a:hover{transform:translateX(3px)}@keyframes bgMove{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}@keyframes glowMove{from{transform:translate3d(-3%,0,0) scale(1)}to{transform:translate3d(4%,3%,0) scale(1.12)}}@keyframes float{0%{transform:translateY(110vh) translateX(0) rotate(0deg);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(-20vh) translateX(100px) rotate(360deg);opacity:0}}
+
+/* =========================================================
+   GLOBAL LIGHT LIVE BACKGROUND
+   Applies to every page in CampusAttend.
+   ========================================================= */
+:root {
+  --live-bg-1: #f8fbff;
+  --live-bg-2: #eef8ff;
+  --live-bg-3: #f6f1ff;
+  --live-accent-1: rgba(91, 174, 255, .20);
+  --live-accent-2: rgba(168, 126, 255, .16);
+  --live-accent-3: rgba(88, 218, 188, .13);
+}
+
+html, body {
+  min-height: 100%;
+}
+
+body:not(.landing-page):not(.auth-page) {
+  background: transparent;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Animated pastel light wash behind every internal page */
+body:not(.landing-page):not(.auth-page)::before {
+  content: "";
+  position: fixed;
+  inset: -22%;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 20%, var(--live-accent-1) 0, transparent 28%),
+    radial-gradient(circle at 88% 18%, var(--live-accent-2) 0, transparent 27%),
+    radial-gradient(circle at 75% 82%, var(--live-accent-3) 0, transparent 29%),
+    linear-gradient(120deg, var(--live-bg-1), var(--live-bg-2), var(--live-bg-3), var(--live-bg-1));
+  background-size: 42% 42%, 45% 45%, 48% 48%, 400% 400%;
+  background-position: 0 0, 100% 0, 100% 100%, 0 50%;
+  animation: globalLightFlow 18s ease-in-out infinite alternate;
+}
+
+/* Soft floating light orbs */
+body:not(.landing-page):not(.auth-page)::after {
+  content: "";
+  position: fixed;
+  width: 38vw;
+  height: 38vw;
+  max-width: 520px;
+  max-height: 520px;
+  min-width: 220px;
+  min-height: 220px;
+  left: -10vw;
+  top: 12vh;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(105, 188, 255, .13), rgba(105, 188, 255, 0) 68%);
+  filter: blur(8px);
+  animation: globalOrbFloat 20s ease-in-out infinite alternate;
+}
+
+.container-fluid,
+main,
+.row {
+  position: relative;
+  z-index: 1;
+}
+
+/* Keep content readable while allowing the animated background to show */
+.card,
+.table,
+.table-responsive,
+.form-control,
+.form-select,
+.modal-content {
+  backdrop-filter: blur(8px);
+}
+
+.card,
+.modal-content {
+  background-color: rgba(255, 255, 255, .90);
+}
+
+.table {
+  background-color: rgba(255, 255, 255, .90) !important;
+}
+
+/* Light live background for landing page and login page */
+.landing-page,
+.auth-page {
+  background: transparent;
+  color: #172033;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.landing-page .live-bg,
+.auth-page .live-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(99, 185, 255, .25), transparent 28%),
+    radial-gradient(circle at 86% 22%, rgba(177, 133, 255, .22), transparent 28%),
+    radial-gradient(circle at 72% 82%, rgba(88, 218, 188, .18), transparent 30%),
+    linear-gradient(120deg, #f9fcff, #eef8ff, #f7f1ff, #f2fffb);
+  background-size: auto, auto, auto, 400% 400%;
+  animation: lightGradientMove 18s ease infinite;
+}
+
+.landing-page .live-bg::before,
+.auth-page .live-bg::before {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  background:
+    radial-gradient(circle at 18% 32%, rgba(70, 167, 255, .18), transparent 20%),
+    radial-gradient(circle at 78% 68%, rgba(157, 104, 255, .15), transparent 22%),
+    radial-gradient(circle at 50% 90%, rgba(71, 210, 176, .12), transparent 20%);
+  animation: lightGlowMove 15s ease-in-out infinite alternate;
+}
+
+.landing-page .live-bg span,
+.auth-page .live-bg span {
+  background: rgba(255, 255, 255, .58);
+  border: 1px solid rgba(100, 160, 220, .12);
+  box-shadow: 0 8px 35px rgba(90, 140, 190, .10);
+  filter: blur(.2px);
+}
+
+.landing-page .landing-nav {
+  background: rgba(255, 255, 255, .68);
+  border-bottom: 1px solid rgba(37, 99, 170, .10);
+  box-shadow: 0 8px 30px rgba(80, 120, 160, .08);
+}
+
+.landing-page .landing-nav .navbar-brand,
+.landing-page .landing-nav .nav-link {
+  color: #172b4d !important;
+}
+
+.landing-page .landing-nav .nav-link:hover {
+  color: #0d6efd !important;
+}
+
+.landing-page .hero-section h1 {
+  color: #172033;
+}
+
+.landing-page .hero-section h1 span {
+  background: linear-gradient(90deg, #1464d2, #7b4fd3, #159b87);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.landing-page .hero-section p {
+  color: #53657d;
+}
+
+.landing-page .hero-badge {
+  color: #315d8e;
+  border-color: rgba(50, 120, 190, .16);
+  background: rgba(255, 255, 255, .55);
+}
+
+.landing-page .glass-panel {
+  background: rgba(255, 255, 255, .72);
+  border-color: rgba(73, 125, 180, .13);
+  box-shadow: 0 20px 60px rgba(73, 112, 155, .10);
+  color: #172033;
+}
+
+.landing-page .feature-card {
+  background: rgba(255, 255, 255, .70);
+  border: 1px solid rgba(73, 125, 180, .10);
+}
+
+.landing-page .feature-card small {
+  color: #60728a;
+}
+
+.landing-page footer {
+  color: #53657d !important;
+}
+
+.auth-page .back-home {
+  color: #284b73;
+  text-shadow: none;
+}
+
+.auth-page .auth-card {
+  background: rgba(255, 255, 255, .90);
+  border: 1px solid rgba(80, 130, 185, .13) !important;
+  box-shadow: 0 30px 80px rgba(72, 110, 150, .18);
+}
+
+@keyframes globalLightFlow {
+  0% {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+    background-position: 0 0, 100% 0, 100% 100%, 0 50%;
+  }
+  50% {
+    transform: translate3d(2%, 1%, 0) scale(1.03);
+    background-position: 18% 12%, 82% 18%, 72% 84%, 100% 50%;
+  }
+  100% {
+    transform: translate3d(-1%, 2%, 0) scale(1.06);
+    background-position: 30% 20%, 70% 28%, 58% 70%, 0 50%;
+  }
+}
+
+@keyframes globalOrbFloat {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(35vw, 18vh, 0) scale(1.18); }
+  100% { transform: translate3d(70vw, 48vh, 0) scale(.88); }
+}
+
+@keyframes lightGradientMove {
+  0%, 100% { background-position: 0 0, 0 0, 0 0, 0 50%; }
+  50% { background-position: 10% 6%, -8% 12%, 12% -8%, 100% 50%; }
+}
+
+@keyframes lightGlowMove {
+  0% { transform: translate3d(-2%, -1%, 0) scale(1); }
+  100% { transform: translate3d(5%, 4%, 0) scale(1.12); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after,
+  .landing-page .live-bg,
+  .landing-page .live-bg::before,
+  .auth-page .live-bg,
+  .auth-page .live-bg::before {
+    animation: none !important;
+  }
+}

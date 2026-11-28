@@ -1,0 +1,2 @@
+const router=require("express").Router();const {body}=require("express-validator");const auth=require("../middleware/authMiddleware");const role=require("../middleware/roleMiddleware");const c=require("../controllers/authController");
+router.post("/login",[body("email").isEmail(),body("password").isLength({min:6})],c.login);router.post("/forgot-password",c.forgotPassword);router.post("/register",auth,role("Admin"),c.register);module.exports=router;
